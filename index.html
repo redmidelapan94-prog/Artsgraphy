@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTSGRAPHY</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES & THEMES --- */
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --secondary: #f4f4f4;
+            --accent: #a3a3a3;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Dark Mode Preferences */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0a0a0a;
+                --text: #f5f5f5;
+                --secondary: #1a1a1a;
+                --accent: #666;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            transition: var(--transition);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 1000;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- FILTER BUTTONS --- */
+        .filter-container {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+
+        .filter-btn {
+            background: none;
+            border: 1px solid var(--accent);
+            color: var(--text);
+            padding: 8px 20px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--text);
+            color: var(--bg);
+            border-color: var(--text);
+        }
+
+        /* --- MASONRY GALLERY --- */
+        .gallery-wrapper {
+            padding: 20px 5%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            columns: 3 350px;
+            column-gap: 20px;
+        }
+
+        .gallery-item {
+            margin-bottom: 20px;
+            break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+            background: var(--secondary);
+            border-radius: 4px;
+            display: block; /* Default display */
+        }
+
+        .gallery-item img {
+            width: 100%;
+            display: block;
+            transition: var(--transition);
+            filter: grayscale(20%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        /* Caption Overlay */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay span {
+            color: white;
+            border-bottom: 1px solid white;
+            padding-bottom: 5px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 100px 5% 50px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .gallery { columns: 1; }
+            .logo { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Studio Frame</div>
+        <div style="font-size: 0.8rem; font-weight: 600;">PORTFOLIO '26</div>
+    </nav>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filterSelection('all')">All Works</button>
+        <button class="filter-btn" onclick="filterSelection('nature')">Nature</button>
+        <button class="filter-btn" onclick="filterSelection('portrait')">Portrait</button>
+        <button class="filter-btn" onclick="filterSelection('arch')">Architecture</button>
+    </div>
+
+    <div class="gallery-wrapper">
+        <div class="gallery">
+            <div class="gallery-item nature">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="Mountain">
+                <div class="overlay"><span>Explore Nature</span></div>
+            </div>
+
+            <div class="gallery-item portrait">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" alt="Portrait">
+                <div class="overlay"><span>Soul Capture</span></div>
+            </div>
+
+            <div class="gallery-item arch">
+                <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?auto=format&fit=crop&w=800&q=80" alt="Bridge">
+                <div class="overlay"><span>Minimal Lines</span></div>
+            </div>
+
+            <div class="gallery-item nature">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Forest">
+                <div class="overlay"><span>Greenery</span></div>
+            </div>
+
+            <div class="gallery-item portrait">
+                <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80" alt="Model">
+                <div class="overlay"><span>Expressions</span></div>
+            </div>
+
+            <div class="gallery-item arch">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="Building">
+                <div class="overlay"><span>Structure</span></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Studio Frame. Designed for Visual Excellence.</p>
+    </footer>
+
+    <script>
+        function filterSelection(c) {
+            var x, i;
+            x = document.getElementsByClassName("gallery-item");
+            if (c == "all") c = "";
+            for (i = 0; i < x.length; i++) {
+                x[i].style.display = "none";
+                if (x[i].className.indexOf(c) > -1) {
+                    x[i].style.display = "block";
+                }
+            }
+            
+            // Highlight active button
+            var btnContainer = document.querySelector(".filter-container");
+            var btns = btnContainer.getElementsByClassName("filter-btn");
+            for (var j = 0; j < btns.length; j++) {
+                btns[j].addEventListener("click", function(){
+                    var current = document.getElementsByClassName("active");
+                    current[0].className = current[0].className.replace(" active", "");
+                    this.className += " active";
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>
